@@ -1,6 +1,6 @@
 # File:scratch-gui.js
 
-**Line:181861 - Line:189835**
+
 
 //内嵌资源源数据
 
@@ -22,7 +22,7 @@
 
 `...`
 
-
+**Line:181861 - Line:189835**
 //把内嵌资源放入DefaultAssets数组
 
 `var DefaultAssets = [{`
