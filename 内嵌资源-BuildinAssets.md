@@ -77,8 +77,20 @@ Line:189941
 >       return id;
 >     }
 
+>     key: "get",//取
+>     value: function get(assetId) {
+>       var asset = null;
 
->     key: "load",//取
+>       if (this.assets.hasOwnProperty(assetId)) {
+>         /** @type{BuiltinAssetRecord} */
+>         var assetRecord = this.assets[assetId];
+>         asset = new Asset(assetRecord.type, assetRecord.id, assetRecord.format, assetRecord.data);
+>       }
+
+>       return asset;
+>     }
+
+>     key: "load",//加载
 >     value: function load(assetType, assetId) {
 >       if (!this.get(assetId)) {
 >         // Return null immediately so Storage can quickly move to trying the
