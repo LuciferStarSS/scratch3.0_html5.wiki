@@ -6,41 +6,41 @@ scratch-gui.js
 
 Line:331907 - Line:341187
 
-> /* 1482 */
-> /***/ (function(module, exports, __webpack_require__){
-
-> module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
-
-> /***/ }),
-
-> /* 1483 */
-> /***/ (function(module, exports, __webpack_require__){
-
-> module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
-
-> /***/ }),
-
-> ...
+>   /* 1482 */
+>   /***/ (function(module, exports, __webpack_require__){
+>
+>   module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
+>
+>   /***/ }),
+>
+>   /* 1483 */
+>   /***/ (function(module, exports, __webpack_require__){
+>
+>   module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
+>
+>   /***/ }),
+>
+>   ...
 
 
 //把内嵌资源放入DefaultAssets数组
 
 Line:181861 - Line:189835
 
-> var DefaultAssets = [{
->   type: AssetType.ImageBitmap,
->   format: DataFormat.PNG,
->   id: null,
->   data: new Buffer(__webpack_require__(1213) // eslint-disable-line global-require
->   )
-> }, {
->   type: AssetType.Sound,
->   format: DataFormat.WAV,
->   id: null,
->   data: new Buffer(__webpack_require__(1214) // eslint-disable-line global-require
->   )
-> }, 
-> {...}];
+>   var DefaultAssets = [{
+>     type: AssetType.ImageBitmap,
+>     format: DataFormat.PNG,
+>     id: null,
+>     data: new Buffer(__webpack_require__(1213) // eslint-disable-line global-require
+>     )
+>   }, {
+>     type: AssetType.Sound,
+>     format: DataFormat.WAV,
+>     id: null,
+>     data: new Buffer(__webpack_require__(1214) // eslint-disable-line global-require
+>     )
+>   }, 
+>   {...}];
 
 
 
