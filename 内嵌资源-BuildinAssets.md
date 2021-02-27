@@ -59,7 +59,6 @@ Line:189941
 >     key: "_store",//存
 >     value: function _store(assetType, dataFormat, data, id) {
 >       if (!dataFormat) throw new Error('Data cached without specifying its format');
-
 >       if (id !== '' && id !== null && typeof id !== 'undefined') {
 >         if (this.assets.hasOwnProperty(id) && assetType.immutable) return id;
 >       } else if (assetType.immutable) {
@@ -67,7 +66,7 @@ Line:189941
 >       } else {
 >         throw new Error('Tried to cache data without an id');
 >       }
-
+>
 >       this.assets[id] = {
 >         type: assetType,
 >         format: dataFormat,
