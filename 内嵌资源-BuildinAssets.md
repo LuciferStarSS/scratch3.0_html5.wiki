@@ -99,6 +99,50 @@ Line:189941
 >       }
 >       return Promise.resolve(this.get(assetId));
 
+**//以上是内嵌资源的初始化。**
+
+**在加载项目时，则是通过下面这个代码加载内嵌资源的。**
+>     key: "load",
+>     value: function load(assetType, assetId, dataFormat) {
+>       /** @type {Helper[]} */
+>       var helpers = this._helpers.map(function (x) {
+>         return x.helper;
+>       });
+
+>       var errors = [];
+>       dataFormat = dataFormat || assetType.runtimeFormat;
+>       var helperIndex = 0;
+>       var helper;
+
+>       var tryNextHelper = function tryNextHelper(err) {
+>         if (err) {
+>           errors.push(err);
+>         }
+
+>         helper = helpers[helperIndex++];
+
+>         if (helper) {
+>           var loading = helper.load(assetType, assetId, dataFormat);
+
+>           if (loading === null) {
+>             return tryNextHelper();
+>           } // Note that other attempts may have logged errors; if this succeeds they will be suppressed.
+
+
+>           return loading // TODO: maybe some types of error should prevent trying the next helper?
+>           .catch(tryNextHelper);
+>         } else if (errors.length > 0) {
+>           // At least one thing went wrong and also we couldn't find the
+>           // asset.
+>           return Promise.reject(errors);
+>         } // Nothing went wrong but we couldn't find the asset.
+
+
+>         return Promise.resolve(null);
+>       };
+
+>       return tryNextHelper();
+>     }
 
 将DefaultAssets中内嵌的每个数据生成MD5 ID，保存进assets[ID]，并返回ID。
 从资源库添加角色和背景，如果能从assets中找到，则表示直接从内嵌资源中获取，否则需要从URL地址获取。
