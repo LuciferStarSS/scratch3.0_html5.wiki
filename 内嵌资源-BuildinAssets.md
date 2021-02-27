@@ -1,0 +1,82 @@
+File:scratch-gui.js
+
+Line:181861 - Line:189835
+
+//内嵌资源源数据
+
+Line:331907 - Line:341187
+
+/* 1482 */
+/***/ (function(module, exports, __webpack_require__){
+
+module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
+
+/***/ }),
+
+/* 1483 */
+/***/ (function(module, exports, __webpack_require__){
+
+module.exports = __webpack_require__(14)(BASE64_ENCODED_DATA);
+
+/***/ }),
+
+...
+
+
+//把内嵌资源放入DefaultAssets数组
+
+var DefaultAssets = [{
+  type: AssetType.ImageBitmap,
+  format: DataFormat.PNG,
+  id: null,
+  data: new Buffer(__webpack_require__(1213) // eslint-disable-line global-require
+  )
+}, {
+  type: AssetType.Sound,
+  format: DataFormat.WAV,
+  id: null,
+  data: new Buffer(__webpack_require__(1214) // eslint-disable-line global-require
+  )
+}, 
+{...}];
+
+
+
+//每个内嵌资源，都要生成一个ID索引，方便快速调取数据。
+
+Line:189859
+
+    _this.assets = {};
+    BuiltinAssets.forEach(function (assetRecord) {
+      assetRecord.id = _this._store(assetRecord.type, assetRecord.format, assetRecord.data, assetRecord.id);
+    });
+
+
+Line:189941
+
+    key: "_store",
+    value: function _store(assetType, dataFormat, data, id) {
+      if (!dataFormat) throw new Error('Data cached without specifying its format');
+
+      if (id !== '' && id !== null && typeof id !== 'undefined') {
+        if (this.assets.hasOwnProperty(id) && assetType.immutable) return id;
+      } else if (assetType.immutable) {
+        id = md5(data);
+      } else {
+        throw new Error('Tried to cache data without an id');
+      }
+
+      this.assets[id] = {
+        type: assetType,
+        format: dataFormat,
+        id: id,
+        data: data
+      };
+      return id;
+    }
+
+/*
+将DefaultAssets中内嵌的每个数据生成MD5 ID，保存进assets[ID]，并返回ID。
+从资源库添加角色和背景，如果能从assets中找到，则表示直接从内嵌资源中获取，否则需要从URL地址获取。
+这个是无服务器版能成功的关键。
+*/
