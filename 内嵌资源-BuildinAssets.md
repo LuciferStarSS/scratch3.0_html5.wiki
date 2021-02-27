@@ -56,7 +56,7 @@ Line:189859
 
 Line:189941
 
->     key: "_store",
+>     key: "_store",//存
 >     value: function _store(assetType, dataFormat, data, id) {
 >       if (!dataFormat) throw new Error('Data cached without specifying its format');
 
@@ -76,6 +76,16 @@ Line:189941
 >       };
 >       return id;
 >     }
+
+
+>     key: "load",//取
+>     value: function load(assetType, assetId) {
+>       if (!this.get(assetId)) {
+>         // Return null immediately so Storage can quickly move to trying the
+>         // next helper.
+>         return null;
+>       }
+>       return Promise.resolve(this.get(assetId));
 
 
 将DefaultAssets中内嵌的每个数据生成MD5 ID，保存进assets[ID]，并返回ID。
