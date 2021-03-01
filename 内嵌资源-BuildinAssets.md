@@ -278,3 +278,28 @@ Line:189875
 >     oStorage=_this;//这里导出
 >     return _this;
 >   }
+
+
+全屏模式按钮在点击后，会导致程序崩溃。
+解决方法是：取消pushState。
+project-view.js
+L:538
+
+>         key: 'pushHistory',
+>         value: function pushHistory(push) {
+>             // Do not push history for projects without a real ID
+>             if (this.state.projectId === '0') return;
+
+>             // update URI to match mode
+>             var idPath = this.state.projectId ? this.state.projectId + '/' : '';
+>             var modePath = '';
+>             if (!this.props.playerMode) modePath = 'editor/';
+>             // fullscreen overrides editor
+>             if (this.props.fullScreen) modePath = 'fullscreen/';
+>             var newPath = '/projects/' + idPath + modePath;
+>             if (push) {
+>           //  history.pushState({}, document.title, newPath);
+>             } else {
+>   //          history.replaceState({}, document.title, newPath);
+>             }
+>         }
